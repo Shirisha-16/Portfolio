@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tyarla Shirisha - Creative Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1; /* Indigo */
+            --secondary: #ec4899; /* Pink */
+            --accent: #f59e0b; /* Amber */
+            --dark: #0f172a; /* Slate 900 */
+            --light: #f8fafc; /* Slate 50 */
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: white;
+            overflow-x: hidden;
+            cursor: none; /* Hide default cursor */
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(99, 102, 241, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0f172a, #1e293b, #334155);
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        .shape:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-delay: 0s; }
+        .shape:nth-child(2) { width: 60px; height: 60px; left: 20%; animation-delay: 2s; }
+        .shape:nth-child(3) { width: 100px; height: 100px; left: 35%; animation-delay: 4s; }
+        .shape:nth-child(4) { width: 120px; height: 120px; left: 50%; animation-delay: 6s; }
+        .shape:nth-child(5) { width: 90px; height: 90px; left: 70%; animation-delay: 8s; }
+        .shape:nth-child(6) { width: 110px; height: 110px; left: 85%; animation-delay: 10s; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(15, 23, 42, 0.8); /* Dark slate with transparency */
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            text-shadow: 0 0 20px var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-subtitle {
+            margin-top: 10px;
+            font-size: 30px;
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: slideUp 1s ease 0.2s forwards;
+        }
+
+        /* Styling for the new image in hero */
+        .hero-image {
+            width: 180px;
+            height: 220px; /* Ensure image is responsive */ /* Maintain aspect ratio */
+            opacity: 0;
+            animation: slideUp 1s ease 0.4s forwards;
+            margin-bottom: 10px;
+            border-radius: 50px; /* Optional: subtle rounded corners */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* Optional: subtle shadow */
+        }
+
+
+        .hero-description {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 50px;
+            font-weight: 300;
+            opacity: 0;
+            animation: slideUp 1s ease 0.6s forwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: slideUp 1s ease 0.8s forwards;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 50px;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 80px;
+            background: linear-gradient(45deg, white, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            top: 20px;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .timeline-content h3 {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h4 {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-content li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .timeline-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        .Link:hover{
+            color:#6366f1;
+        }
+        .Link{
+            color:white;
+            text-decoration:none;
+        }
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .project-date {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-tag {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .skill-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .skill-item:hover {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Awards Section */
+        .awards-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .award-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .award-card:hover {
+            transform: translateX(10px);
+            border-color: var(--accent);
+        }
+
+        .award-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--accent), #f97316); /* Amber to Orange */
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        .award-content h3 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .award-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 0 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 24px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .cursor, .cursor-follower { display: none; }
+            
+            nav { padding: 20px; }
+            .nav-links { display: none; } /* Hide for mobile, could add a hamburger menu */
+            
+            .container { padding: 0 20px; }
+            
+            .hero-image { max-width: 50%;} /* Adjust image size for smaller screens */
+            .hero-description { font-size: 18px; }
+            .hero-cta { flex-direction: column; align-items: center; }
+            
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 21px; }
+            .timeline-item:nth-child(even) { left: 0%; }
+            
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-container { grid-template-columns: 1fr; }
+            
+            .award-card { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <div class="bg-animation">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">Tyarla Shirisha</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#awards">Awards</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div>          
+             <h1 class="hero-subtitle">Full Stack Developer & AI Innovator</h1>
+            <img src="Siri.jpeg" alt="Tyarla Shirisha - Creating Digital Magic" class="hero-image"></div>
+            <p class="hero-description">Transforming ideas into extraordinary digital experiences with cutting-edge technology.</p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="https://www.linkedin.com/in/tyarla-shirisha-a30750257/" class="btn btn-outline">Let's Connect</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div style="font-size: 24px;">&#8595;</div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">About Me</h2>
+            <div class="about-grid">
+                <div class="about-card fade-in">
+                    <h3 style="color: var(--accent); font-size: 1.5rem; margin-bottom: 20px;">🎓 Education</h3>
+                    <h4 style="color: white; margin-bottom: 10px;">Indian Institute of Technology, Bhilai</h4>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 10px;">B.Tech in Electrical Engineering</p>
+                    <p style="color: var(--primary); font-weight: 600;">2022 – 2026 | CGPA: 8.0/10 </p>
+                    <p style="color: rgba(255,255,255,0.6); margin-top: 15px;">📍 Hyderabad, India</p>
+                </div>
+                <div class="about-text fade-in">
+                    <p>Hey there! I'm a passionate developer who believes in the **magic of code**. Currently pursuing my B.Tech in Electrical Engineering at IIT Bhilai, I'm on a mission to bridge the gap between imagination and digital reality. </p>
+                    <p>Beyond academics, I was also a **State 2nd ranker in 12th standard** and have actively participated in **state-level seminar competitions**, showcasing my diverse skills and strong communication abilities.</p>
+                    <p>My journey spans across **full-stack development, AI/ML innovations, and competitive programming**. I love crafting solutions that don't just work, but **inspire and delight users**. From building AI-powered fashion platforms to contributing to open-source communities, I'm always pushing the boundaries of what's possible. </p>
+                    <p>When I'm not coding, you'll find me tinkering with robotics, participating in hackathons, or mentoring fellow developers. I believe that the best technology is the one that makes life better for everyone. </p>
+                </div>
+            </div>
+            <div class="stats-grid fade-in">
+                <div class="stat-item">
+                    <div class="stat-number">4+</div>
+                    <div class="stat-label">Internships </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">Top 1.4%</div>
+                    <div class="stat-label">Competitive Rank </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">17+</div>
+                    <div class="stat-label">Graph Algos Mastered </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Shortest Path Problems Solved </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    ---
+
+    <section id="experience" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Experience Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Part-time Frontend Developer</h3>
+                        <h4>Outlier | May 2025 – Present</h4>
+                        <ul>
+                            <li>Developing and maintaining responsive user interfaces for web applications.</li>
+                            <li>Collaborating on UI/UX design implementation and front-end optimization.</li>
+                            <li>Utilizing modern JavaScript frameworks and libraries to build dynamic features.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Software Development Externship</h3>
+                        <h4>AlgoUniversity | June 2024 – present </h4>
+                        <ul>
+                            <li>Developed an Online Judge platform using the MERN stack, also enhanced HTML, CSS and Javascript skills. </li>
+                            <li>Learned System Design from senior engineers at Google, Microsoft, creating a High-Level Design (HLD) document. </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Open Source Contributor</h3>
+                        <h4>GSSOC-EXT & Hacktoberfest | Oct 2024 – Nov 2024 </h4>
+                        <ul>
+                            <li>Collaborated on DevDisplay, ElectroKart, Techtalksintelligenz, PlayCafe with global developers. </li>
+                            <li>Improved Documentation, resolved bugs and implemented new features using HTML, CSS, JS under mentor guidance. </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Full Stack Intern</h3>
+                        <h4>XzectOSPE | June 2024 – Aug 2024 </h4>
+                        <ul>
+                            <li>Designed and developed a theme website using HTML, CSS and later enhanced using Bootstrap, Tailwind CSS. </li>
+                            <li>Built and deployed a Home Improvement Chatbot using Next.js and configured LLM for chatbot functionality. </li>
+                            <li>Gained hands-on experience with SDLC, Git, used and vercel for deployment. </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    ---
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-icon">🤖</div>
+                    <h3>AI Fashion Platform</h3>
+                    <div class="project-date">May 2025 – present </div>
+                    <p class="project-description">Building AI-powered garment search interface with image upload, real-time recommendations, and 3D virtual try-on using React.js, Three.js, and RESTful APIs. Developing responsive web application with cross-browser compatibility and optimized performance for media-rich content. </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React.js</span>
+                        <span class="tech-tag">Three.js</span>
+                        <span class="tech-tag">RESTful APIs</span>
+                        <span class="tech-tag">AI/ML</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-icon">📝</div>
+                    <h3><a href="https://form-flex-three.vercel.app/" class="Link">Dynamic Form Builder</a></h3>
+                    <div class="project-date">Apr 2025 – May 2025 </div>
+                    <p class="project-description">Developed a dynamic multi-step form builder using React (Remix) and TypeScript with local storage persistence. Implemented diverse form fields like file upload, dropdown with robust client-side validation and managed complex application state via Zustand. </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React (Remix)</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">Zustand</span>
+                        <span class="tech-tag">Local Storage</span>
+                    </div>
+                </div>
+                 <div class="project-card fade-in">
+                    <div class="project-icon">✈️</div>
+                    <h3>Travel Itinerary</h3>
+                    <div class="project-date">Feb 2025 – Mar 2025</div>
+                    <p class="project-description">Built a backend system using FastAPI, SQLAlchemy, and Python to manage multi-day travel itineraries with hotels, transfers, and activities, including a recommendation endpoint based on trip duration. Designed the database schema, seeded realistic data for Phuket and Krabi, and developed RESTful APIs with input validation, error handling, and auto-generated Swagger documentation.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">SQLAlchemy</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">RESTful APIs</span>
+                        <span class="tech-tag">Swagger</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-icon">📊</div>
+                    <h3><a href="https://analytics-daashboard-2e3l.vercel.app/" class="Link">Analytics Dashboard</a></h3>
+                    <div class="project-date">Mar 2025 – May 2025 </div>
+                    <p class="project-description">Developed a full-stack analytics dashboard using Next.js (App Router), MongoDB, and Prisma ORM for scalable data management and type-safe interactions. Implemented robust user authentication with NextAuth.js (OAuth & credentials) and designed an immersive UI/UX featuring dynamic weather-adaptive backgrounds and drag-and-drop. Optimized performance with TanStack Query/Redux Toolkit, ensuring data integrity via React Hook Form/Zod, and validating reliability through Jest unit tests and Cypress E2E testing. </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Next.js (App Router)</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">Prisma ORM</span>
+                        <span class="tech-tag">NextAuth.js</span>
+                        <span class="tech-tag">TanStack Query</span>
+                        <span class="tech-tag">Jest</span>
+                        <span class="tech-tag">Cypress</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-icon">🗣️</div>
+                    <h3>Multilingual FAQ System</h3>
+                    <div class="project-date">December 2024 – Jan 2025 </div>
+                    <p class="project-description">Developed a multilingual FAQ system using Node.js, Express, MongoDB, Redis, and Flask with Google Translate for dynamic translations, integrating React-Vite for frontend and AdminBro for admin panel. Implemented unit tests with Mocha, Chai, and Pytest, ensured code quality with ESLint and Flakes, and containerized the application using Docker and Docker Compose. </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">Redis</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">React-Vite</span>
+                        <span class="tech-tag">Docker</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    ---
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">My Expertise</h2>
+            <div class="skills-container">
+                <div class="skill-category fade-in">
+                    <div class="skill-icon"><i class="fas fa-code"></i></div>
+                    <h3>Programming Languages</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">C++</span> 
+                        <span class="skill-item">C</span> 
+                        <span class="skill-item">Python</span> 
+                        <span class="skill-item">Java</span> 
+                        <span class="skill-item">JavaScript</span> 
+                        <span class="skill-item">SQL</span> 
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <div class="skill-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Frontend Development</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">HTML</span> 
+                        <span class="skill-item">CSS</span> 
+                        <span class="skill-item">React</span> 
+                        <span class="skill-item">Next.js</span> 
+                        <span class="skill-item">TailwindCSS</span> 
+                        <span class="skill-item">Bootstrap</span> 
+                        <span class="skill-item">Responsive Design</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <div class="skill-icon"><i class="fas fa-server"></i></div>
+                    <h3>Backend Development</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Node.js</span> 
+                        <span class="skill-item">Express.js</span> 
+                        <span class="skill-item">RESTful API</span> 
+                        <span class="skill-item">MongoDB</span> 
+                        <span class="skill-item">MySQL</span> 
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <div class="skill-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI & Machine Learning</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">CNN</span> 
+                        <span class="skill-item">Unet</span> 
+                        <span class="skill-item">FCN</span> 
+                        <span class="skill-item">Computer Vision</span>
+                        <span class="skill-item">Generative AI</span>
+                        <span class="skill-item">Numpy</span> 
+                        <span class="skill-item">Pandas</span> 
+                        <span class="skill-item">Matplotlib</span> 
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <div class="skill-icon"><i class="fas fa-database"></i></div>
+                    <h3>Databases & Cloud</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">MongoDB</span> 
+                        <span class="skill-item">MySQL</span> 
+                        <span class="skill-item">Firebase</span> 
+                        <span class="skill-item">AWS</span> 
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <div class="skill-icon"><i class="fas fa-tools"></i></div>
+                    <h3>Developer Tools & CS Fundamentals</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Postman</span> 
+                        <span class="skill-item">VS Code</span> 
+                        <span class="skill-item">GitHub</span> 
+                        <span class="skill-item">Figma</span> 
+                        <span class="skill-item">Docker</span> 
+                        <span class="skill-item">OS</span> 
+                        <span class="skill-item">DBMS</span> 
+                        <span class="skill-item">Data Structures</span> 
+                        <span class="skill-item">Algorithms</span> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    ---
+
+    <section id="awards" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Awards & Achievements</h2>
+            <div class="awards-grid">
+                <div class="award-card fade-in">
+                    <div class="award-icon"><i class="fas fa-award"></i></div>
+                    <div class="award-content">
+                        <h3>Walmart CodeHers'25 Finalist</h3>
+                        <p>Recognized as a Top 250 finalist in the Walmart CodeHers'25 national tech challenge for women. </p>
+                    </div>
+                </div>
+                <div class="award-card fade-in">
+                    <div class="award-icon"><i class="fas fa-medal"></i></div>
+                    <div class="award-content">
+                        <h3>Algo University & Codeforces Master</h3>
+                        <p>Achieved top 1.4% out of 40K+ participants, mentored by FAANG & Codeforces Masters, and mastered 17+ graph algorithms, solving 30+ shortest path problems. </p>
+                    </div>
+                </div>
+                <div class="award-card fade-in">
+                    <div class="award-icon"><i class="fas fa-robot"></i></div>
+                    <div class="award-content">
+                        <h3>Robotics & Innovation Projects</h3>
+                        <p>Developed a Line Follower Robot for Meshmerize at IIT Bombay's Techfest, and created projects like a wireless Electric Vehicle Charging System and a Smart Walking Cane for the visually impaired. </p>
+                    </div>
+                </div>
+                <div class="award-card fade-in">
+                    <div class="award-icon"><i class="fas fa-users"></i></div>
+                    <div class="award-content">
+                        <h3>Leadership & Volunteer Contributions</h3>
+                        <p>Served as a SMP Volunteer, member of the Epsilon Robotics Club Management Committee, and Event Coordinator. </p>
+                    </div>
+                </div>
+                <div class="award-card fade-in">
+                    <div class="award-icon"><i class="fas fa-dumbbell"></i></div>
+                    <div class="award-content">
+                        <h3>State-Level Sports Accomplishments</h3>
+                        <p>Achieved recognition as a **state-level Kabaddi player**, and actively participated as an **athlete** in events like **shotput** and **wrestling**, demonstrating strong discipline, teamwork, and competitive spirit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    ---
+
+    <footer>
+        <div class="container footer-content">
+            <div class="social-links">
+                <a href="https://github.com/tyarlashirisha" target="_blank" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/tyarla-shirisha" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:tyarlashirisha@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            <p>&copy; <span id="current-year"></span> Tyarla Shirisha. All rights reserved.</p>
+            <p>Made with ❤️ in Hyderabad, India.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            follower.style.left = e.clientX - 20 + 'px';
+            follower.style.top = e.clientY - 20 + 'px';
+        });
+
+        document.querySelectorAll('a, .btn, .project-card, .social-link, .skill-item, .award-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(0)';
+                follower.style.transform = 'scale(2)';
+                follower.style.borderColor = 'rgba(236, 72, 153, 0.8)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                follower.style.transform = 'scale(1)';
+                follower.style.borderColor = 'rgba(99, 102, 241, 0.5)';
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const fadeInElements = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeInElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
